@@ -49,6 +49,7 @@ sudo -u caddy git clone --branch ${site_repo_branch} ${site_repo_url} ${site_roo
 cat >/etc/caddy/Caddyfile <<EOF
 {
 	acme_dns route53 {
+		wait_for_propagation false
 		hosted_zone_id ${route53_zone_id}
 	}
 }
